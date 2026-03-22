@@ -1,0 +1,134 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Dark engineering theme — dark mode only */
+    --background: 0.1 0.012 241;
+    --foreground: 0.94 0.01 241;
+    --card: 0.15 0.02 241;
+    --card-foreground: 0.94 0.01 241;
+    --popover: 0.13 0.015 241;
+    --popover-foreground: 0.94 0.01 241;
+    --primary: 0.65 0.095 207;
+    --primary-foreground: 0.1 0.012 241;
+    --secondary: 0.2 0.022 241;
+    --secondary-foreground: 0.94 0.01 241;
+    --muted: 0.18 0.018 241;
+    --muted-foreground: 0.59 0.018 241;
+    --accent: 0.65 0.095 207;
+    --accent-foreground: 0.1 0.012 241;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.23 0.028 241;
+    --input: 0.18 0.02 241;
+    --ring: 0.65 0.095 207;
+    --chart-1: 0.65 0.095 207;
+    --chart-2: 0.7 0.12 175;
+    --chart-3: 0.75 0.13 145;
+    --chart-4: 0.68 0.11 230;
+    --chart-5: 0.6 0.1 195;
+    --sidebar: 0.13 0.015 241;
+    --sidebar-foreground: 0.94 0.01 241;
+    --sidebar-primary: 0.65 0.095 207;
+    --sidebar-primary-foreground: 0.1 0.012 241;
+    --sidebar-accent: 0.18 0.018 241;
+    --sidebar-accent-foreground: 0.65 0.095 207;
+    --sidebar-border: 0.23 0.028 241;
+    --sidebar-ring: 0.65 0.095 207;
+    /* Custom tokens */
+    --surface: 0.13 0.015 241;
+    --teal: 0.65 0.095 207;
+    --teal-bright: 0.7 0.105 207;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter antialiased;
+    font-size: 14px;
+  }
+}
+
+@layer utilities {
+  .font-inter {
+    font-family: "Inter", system-ui, sans-serif;
+  }
+
+  /* Teal gradient glow for cards */
+  .card-glow {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--card)) 0%,
+      oklch(0.17 0.025 207) 100%
+    );
+    box-shadow: 0 0 0 1px oklch(var(--border)), 0 4px 24px -4px
+      oklch(0.65 0.095 207 / 0.08);
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 0 1px oklch(0.65 0.095 207 / 0.4), 0 8px 32px -4px
+      oklch(0.65 0.095 207 / 0.15);
+  }
+
+  /* Teal gradient button */
+  .btn-teal {
+    background: linear-gradient(
+      135deg,
+      oklch(0.62 0.1 207) 0%,
+      oklch(0.68 0.105 195) 100%
+    );
+    color: oklch(0.98 0.005 241);
+  }
+
+  .btn-teal:hover {
+    background: linear-gradient(
+      135deg,
+      oklch(0.67 0.105 207) 0%,
+      oklch(0.73 0.11 195) 100%
+    );
+  }
+
+  /* Icon tile gradient */
+  .icon-tile {
+    background: linear-gradient(
+      135deg,
+      oklch(0.2 0.035 207) 0%,
+      oklch(0.18 0.025 241) 100%
+    );
+    border: 1px solid oklch(0.65 0.095 207 / 0.25);
+  }
+
+  /* Sidebar active state */
+  .nav-active {
+    background: oklch(0.65 0.095 207 / 0.12);
+    color: oklch(var(--teal));
+    border-left: 2px solid oklch(var(--teal));
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--border));
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.65 0.095 207 / 0.5);
+  }
+}
